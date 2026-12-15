@@ -1,0 +1,5 @@
+# robots.txt for the UC Human Power website
+User-agent: *
+Allow: /
+
+Sitemap: https://uchumanpower.com/sitemap.xml
