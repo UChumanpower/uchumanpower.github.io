@@ -38,6 +38,7 @@
   --nav-h: 56px;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 8px); }
 body {
   margin: 0; background: var(--bg); color: var(--text);
@@ -148,21 +149,50 @@ button, input, textarea, select { font: inherit; }
 .hero h1 .red { color: var(--red-text); }
 .hero .lede { max-width: 58ch; margin: 1.6rem auto 0; color: var(--text-2); font-size: clamp(1rem, 2vw, 1.15rem); }
 .hero-actions { margin-top: 2.2rem; display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
-.hero-stage { position: relative; max-width: 1240px; margin: clamp(2.5rem, 6vw, 4.5rem) auto 0; }
-.hero-render { width: 100%; position: relative; z-index: 1; }
+.hero-stage { position: relative; max-width: 1240px; margin: clamp(2.5rem, 6vw, 4.5rem) auto 0; padding-bottom: 3.2rem; }
 .hero-floor {
   height: 60px; margin-top: -26px; position: relative;
   background: radial-gradient(50% 100% at 50% 0%, rgba(255,255,255,0.10), transparent 70%);
 }
-.hero-labels { position: relative; height: 3.2rem; }
-.hero-labels span {
-  position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; text-align: center;
+
+/* The render, split into three links (one per vehicle). Each link shows its own
+   window onto the same image, so a vehicle can lift and the others dim. */
+.hero-fleet { position: relative; z-index: 1; aspect-ratio: 2400 / 735; }
+.hero-vehicle {
+  position: absolute; bottom: 0;
+  left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%);
+  border-radius: 10px;
+}
+.hv-crop { position: absolute; inset: 0; overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
+.hv-crop img {
+  position: absolute; bottom: 0; max-width: none; height: auto;
+  width: calc(100% * 100 / var(--w)); left: calc(-100% * var(--x) / var(--w));
+  transition: filter .3s ease;
+}
+/* red light pool under the wheels, shown on hover */
+.hero-vehicle::after {
+  content: ""; position: absolute; left: 6%; right: 6%; height: 18px;
+  bottom: calc(100% * 6.7 / (100 - var(--y)) - 10px);
+  background: radial-gradient(closest-side, rgba(237,0,0,0.55), transparent);
+  opacity: 0; transition: opacity .3s ease; pointer-events: none;
+}
+.hv-label {
+  position: absolute; top: calc(100% + 34px); left: 50%; transform: translateX(-50%);
+  white-space: nowrap; text-align: center; transition: opacity .3s ease;
   font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2);
 }
-.hero-labels span strong {
+.hv-label strong {
   display: block; color: var(--text); letter-spacing: 0.06em; font-size: 0.9rem;
-  font-family: var(--display); font-stretch: 125%; font-weight: 800;
+  font-family: var(--display); font-stretch: 125%; font-weight: 800; transition: color .2s ease;
 }
+.hv-label i { font-style: normal; display: inline-block; color: var(--red-text); transition: transform .2s ease; }
+
+.hero-vehicle:hover .hv-crop, .hero-vehicle:focus-visible .hv-crop { transform: translateY(-10px); }
+.hero-vehicle:hover .hv-crop img, .hero-vehicle:focus-visible .hv-crop img { filter: brightness(1.1); }
+.hero-vehicle:hover::after, .hero-vehicle:focus-visible::after { opacity: 1; }
+.hero-vehicle:hover .hv-label strong, .hero-vehicle:focus-visible .hv-label strong { color: var(--red-text); }
+.hero-vehicle:hover .hv-label i, .hero-vehicle:focus-visible .hv-label i { transform: translateX(4px); }
+.hero-fleet:has(.hero-vehicle:hover, .hero-vehicle:focus-visible) .hero-vehicle:not(:hover):not(:focus-visible) :is(.hv-crop, .hv-label) { opacity: 0.35; }
 .scroll-cue {
   display: block; width: 1px; height: 54px; margin: 1.5rem auto 0;
   background: linear-gradient(var(--red), transparent);
@@ -371,30 +401,6 @@ a.tile:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(237,0,0
 .tier--principal::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 80% at 50% 50%, rgba(0,0,0,.35), #000); }
 .tier--principal h2 { font-size: clamp(1.8rem, 5.5vw, 3.4rem); }
 
-.tier-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
-.tier-card {
-  background: var(--bg-card); border: 1px solid var(--divider-soft); border-radius: 20px;
-  padding: 1.5rem 1.5rem 1.6rem; position: relative; overflow: hidden;
-}
-.tier-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--c, var(--red)); }
-.tier-card h3 { font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 0.01em; }
-.tier-card .amount { color: var(--text-3); font-size: 0.85rem; margin-top: 0.3rem; }
-.tier-card p { color: var(--text-2); font-size: 0.93rem; margin-top: 0.8rem; }
-.tier-card--feature { border-color: rgba(237,0,0,0.55); background: linear-gradient(180deg, rgba(237,0,0,0.12), var(--bg-card) 55%); }
-
-.table-wrap { overflow-x: auto; border: 1px solid var(--divider-soft); border-radius: 20px; margin-top: 3rem; }
-table.benefits { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 0.9rem; }
-.benefits th, .benefits td { padding: 0.85rem 0.9rem; text-align: center; border-bottom: 1px solid var(--divider-soft); }
-.benefits thead th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); font-weight: 600; background: #0f0f11; position: sticky; top: 0; }
-.benefits tbody th { text-align: left; font-weight: 500; color: var(--text); }
-.benefits td { color: var(--text-2); }
-.benefits td.yes::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
-.benefits td.no::before { content: "—"; color: var(--text-3); }
-.benefits tr:last-child th, .benefits tr:last-child td { border-bottom: 0; }
-.benefits tbody th, .benefits thead th:first-child { position: sticky; left: 0; z-index: 1; background: #111113; }
-.benefits thead th:first-child { z-index: 2; background: #0f0f11; }
-.benefits col.feature { background: rgba(237,0,0,0.06); }
-
 .uses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
 .use { border-top: 2px solid var(--red); padding-top: 1rem; }
 .use h3 { font-size: 1.05rem; }
@@ -512,7 +518,6 @@ body:not(.draft) .draft-toggle { color: var(--text-2); border-color: var(--divid
   .nav-links li:last-child { border: 0; padding-top: 1rem; }
   .nav-links a:not(.pill) { display: block; padding: 0.95rem 0; font-size: 1.05rem; color: var(--text); }
   .split, .vblock-grid, .contact-grid, .riders { grid-template-columns: 1fr; }
-  .tier-cards { grid-template-columns: 1fr 1fr; }
   .uses { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: 1fr; }
   .org-teams { grid-template-columns: 1fr; padding-top: 0; }
@@ -523,9 +528,9 @@ body:not(.draft) .draft-toggle { color: var(--text-2); border-color: var(--divid
   body { font-size: 16px; }
   .brand-sub { display: none; }
   .stats { grid-template-columns: 1fr; gap: 2.2rem; }
-  .tier-cards, .uses { grid-template-columns: 1fr; }
-  .hero-labels span { font-size: 0.6rem; letter-spacing: 0.08em; }
-  .hero-labels span strong { font-size: 0.72rem; }
+  .uses { grid-template-columns: 1fr; }
+  .hv-label { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .hv-label strong { font-size: 0.72rem; }
   .tiles--platinum { grid-template-columns: repeat(2, 1fr); }
   .tiles--gold, .tiles--silver { grid-template-columns: repeat(2, 1fr); }
   .tiles--bronze { grid-template-columns: repeat(3, 1fr); }
@@ -560,3 +565,8 @@ body:not(.draft) .draft-toggle { color: var(--text-2); border-color: var(--divid
 .notfound h1 { font-size: clamp(3rem, 14vw, 8rem); }
 .notfound p { color: var(--text-2); margin: 1rem auto 2rem; max-width: 40ch; }
 .gallery .art { height: auto; }  /* same caption fix for the boat concept art */
+
+/* Arriving on vehicles.html from a vehicle in the home page render:
+   that vehicle's name flashes red so you can see where you've landed. */
+.vblock:target .vblock-head h2 { animation: target-flash 1.6s ease-out; }
+@keyframes target-flash { 0%, 35% { color: var(--red-text); } 100% { color: var(--text); } }

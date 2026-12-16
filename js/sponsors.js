@@ -2,6 +2,9 @@
    SPONSORS — edit this list to add partners. Tiers render automatically on
    the home page (Principal + Platinum) and the Sponsors page (every tier).
 
+   While the list is empty, every sponsor logo section stays hidden (anything
+   marked data-sponsors-only). Add the first sponsor and they all appear.
+
    logo: path to an image in assets/sponsors/ (best: transparent PNG or SVG).
          Leave it out and the sponsor's name is shown instead.
    url:  their website (optional).
@@ -26,19 +29,6 @@ const TIERS = [
     blurb: "Friends of the club who've helped along the way." },
 ];
 
-/* Benefits table (draft — agree with the club before publishing). One value per tier, in TIERS order.
-   1 = included, 0 = not included, or a short word such as "Large". */
-const BENEFITS = [
-  ["Logo and link on our website",             [1, 1, 1, 1, 1, "Name"]],
-  ["Logo on the vehicle",                      ["Largest", "Large", "Medium", "Small", 0, 0]],
-  ["Logo on team clothing",                    [1, 1, 1, 0, 0, 0]],
-  ["Featured on our home page",                [1, 1, 0, 0, 0, 0]],
-  ["Social media thank-you",                   ["Campaign", "Dedicated post", "Group post", "Group post", "Group post", 0]],
-  ["Invites to unveilings and speed attempts", [1, 1, 1, 1, 0, 0]],
-  ["Team presentation at your workplace",      [1, 1, 0, 0, 0, 0]],
-  ["Meet our students for recruitment",        [1, 1, 1, 0, 0, 0]],
-];
-
 /* Photo behind the Principal Partner section on the Sponsors page. */
 const PRINCIPAL_BG = "assets/images/maroro-launch.jpg";
 
@@ -46,6 +36,9 @@ const PRINCIPAL_BG = "assets/images/maroro-launch.jpg";
 (function () {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const byTier = id => SPONSORS.filter(s => s.tier === id);
+
+  // Sponsor sections only show once there's at least one sponsor
+  if (SPONSORS.length) document.querySelectorAll("[data-sponsors-only]").forEach(el => { el.hidden = false; });
 
   function tileHTML(s) {
     const inner = s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy">` : `<span class="tile-name">${esc(s.name)}</span>`;
@@ -79,22 +72,5 @@ const PRINCIPAL_BG = "assets/images/maroro-launch.jpg";
       const bg = tier.id === "principal" ? `<img class="bg" src="${PRINCIPAL_BG}" alt="">` : "";
       return `<section class="tier tier--${tier.id}" id="tier-${tier.id}">${bg}<div class="inner reveal">${bar}<h2 class="display">${tier.name}</h2><p class="tier-note">${tier.blurb}</p><div class="tiles tiles--${tier.id}">${list.map(tileHTML).join("")}${empties(room, tier)}</div></div></section>`;
     }).join("");
-  }
-
-  // Tier cards
-  const cards = document.getElementById("tier-cards");
-  if (cards) {
-    cards.innerHTML = TIERS.map((t, i) =>
-      `<div class="tier-card${i === 0 ? " tier-card--feature" : ""}" style="--c:${t.colour}"><h3>${t.short}</h3><p>${t.blurb}</p></div>`).join("");
-  }
-
-  // Benefits table
-  const table = document.getElementById("benefits-table");
-  if (table) {
-    const head = `<colgroup><col>${TIERS.map((t, i) => `<col${i === 0 ? ' class="feature"' : ""}>`).join("")}</colgroup>
-      <thead><tr><th scope="col" style="text-align:left">Benefit</th>${TIERS.map(t => `<th scope="col">${t.short}</th>`).join("")}</tr></thead>`;
-    const body = BENEFITS.map(([label, vals]) => `<tr><th scope="row">${label}</th>${vals.map(v =>
-      v === 1 ? `<td class="yes" aria-label="Included"></td>` : v === 0 ? `<td class="no" aria-label="Not included"></td>` : `<td>${v}</td>`).join("")}</tr>`).join("");
-    table.insertAdjacentHTML("beforeend", head + `<tbody>${body}</tbody>`);
   }
 })();

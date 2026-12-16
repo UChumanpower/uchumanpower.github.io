@@ -8,14 +8,14 @@ A static website for the University of Canterbury Human Power Club. It's plain H
 | --- | --- |
 | `index.html` | Home page |
 | `vehicles.html` | Maroro, Mako, Kākahi and the 2027 boat |
-| `sponsors.html` | Sponsor tiers, benefits table and partner logos |
-| `team.html` | 2027 team structure and how to join |
+| `sponsors.html` | Sponsorship info, and partner logos once there are sponsors |
+| `team.html` | How to join (the 2027 team structure is off the page for now) |
 | `contact.html` | Contact details and form |
 | `404.html` | "Page not found" page |
 | `css/style.css` | All the styles, shared by every page |
 | `js/main.js` | Menu, fade-ins, contact form and draft notes (every page) |
-| `js/sponsors.js` | **Sponsor list**, tiers and benefits (home and sponsors pages) |
-| `js/team.js` | **Team list** (team page) |
+| `js/sponsors.js` | **Sponsor list** and tiers (home and sponsors pages) |
+| `js/team.js` | **Team list** (not shown on the site for now) |
 | `assets/logo.svg` | Logo for dark backgrounds (`logo-light.svg` is for light ones) |
 | `assets/images/` | Photos and renders |
 | `assets/icons/` | Favicons |
@@ -37,7 +37,26 @@ Double-click `index.html` to open it in your browser. Every page works straight 
 
 The tier can be `principal`, `platinum`, `gold`, `silver`, `bronze` or `supporters`. The sponsor shows up in the right place on the sponsors page, and on the home page too if it's Principal or Platinum.
 
+While `SPONSORS` is empty, the sponsor logo sections stay hidden: the partner strip on the home page, and the tier sections and thank-you line on the sponsors page. The sponsors page then just shows how to partner with us. Add the first sponsor and they all appear.
+
 **Change the team.** Edit `TEAM` in `js/team.js`. To show a team lead, set `lead: "Name"` on that team.
+
+**Team structure (off for now).** The 2027 team structure was taken off the Team page in December 2026. To bring it back, paste this into `team.html` just above `<section class="section section--alt" id="join">`, and add `<script src="js/team.js" defer></script>` above the `main.js` script tag at the bottom:
+
+```html
+<section class="section">
+  <div class="inner">
+    <div class="head reveal">
+      <span class="eyebrow">2027 team structure</span>
+      <h2>Two teams, one record</h2>
+      <p><span id="team-count">13</span> students across two final-year project teams, chasing the human-powered water speed record. Roles can change over the year as the project needs.</p>
+    </div>
+    <div class="org reveal" id="org"></div>
+  </div>
+</section>
+```
+
+**Home page vehicle links.** Each vehicle in the home page render links to its section on `vehicles.html`. If you swap in a new render, update each link's `--x`, `--y` and `--w` in `index.html`: the vehicle's left edge, top edge and width, as a percentage of the image.
 
 **Draft notes.** They're off on the live site. To review the site with the yellow highlights and placeholders showing, set `DRAFT_NOTES = true` in `js/main.js` (do this locally, without pushing). Placeholders are marked with `data-placeholder` and stay hidden while draft notes are off.
 
@@ -50,7 +69,6 @@ The tier can be `principal`, `platinum`, `gold`, `silver`, `bronze` or `supporte
 - [ ] Facebook link, or remove that button
 - [ ] Web3Forms key
 - [ ] Sponsorship prospectus PDF for the "Download prospectus" button on `sponsors.html`
-- [ ] Club sign-off on the sponsor tiers and benefits table
 - [ ] Kākahi photos, and team leads once they're chosen
 - [x] `DRAFT_NOTES = false`
 - [x] Web address: uchumanpower.com (canonical links, link previews, `sitemap.xml` and `CNAME` are set up)

@@ -55,20 +55,32 @@
       <a href="vehicles.html" class="pill pill--red pill--lg">Meet the vehicles</a>
       <a href="sponsors.html#become" class="pill pill--ghost pill--lg">Partner with us</a>
     </div>
+    <!-- Each vehicle in the render is a link to its section on vehicles.html.
+         --x, --y and --w are each vehicle's box in the render, as % of the image
+         (left edge, top edge, width). If the render changes, update these. -->
     <div class="hero-stage">
-      <img class="hero-render" src="assets/images/vehicles-render.webp" alt="Front-view renders of the club's three vehicles: Maroro, Mako and Kākahi" width="2400" height="735" fetchpriority="high">
-      <div class="hero-floor" aria-hidden="true"></div>
-      <div class="hero-labels" aria-hidden="true">
-        <span style="left:9.9%"><strong>Maroro</strong>2023</span>
-        <span style="left:49.9%"><strong>Mako</strong>2025</span>
-        <span style="left:90%"><strong>Kākahi</strong>2026</span>
+      <div class="hero-fleet" role="group" aria-label="Our vehicles">
+        <a class="hero-vehicle" href="vehicles.html#maroro" style="--x:0.83; --y:19.05; --w:18.08" aria-label="Maroro, 2023: see this vehicle">
+          <span class="hv-crop"><img src="assets/images/vehicles-render.webp" alt="" width="2400" height="735" fetchpriority="high"></span>
+          <span class="hv-label" aria-hidden="true"><strong>Maroro <i>›</i></strong>2023</span>
+        </a>
+        <a class="hero-vehicle" href="vehicles.html#mako" style="--x:41.25; --y:2.72; --w:17.33" aria-label="Mako, 2025: see this vehicle">
+          <span class="hv-crop"><img src="assets/images/vehicles-render.webp" alt="" width="2400" height="735"></span>
+          <span class="hv-label" aria-hidden="true"><strong>Mako <i>›</i></strong>2025</span>
+        </a>
+        <a class="hero-vehicle" href="vehicles.html#kakahi" style="--x:80.83; --y:23.95; --w:18.33" aria-label="Kākahi, 2026: see this vehicle">
+          <span class="hv-crop"><img src="assets/images/vehicles-render.webp" alt="" width="2400" height="735"></span>
+          <span class="hv-label" aria-hidden="true"><strong>Kākahi <i>›</i></strong>2026</span>
+        </a>
       </div>
+      <div class="hero-floor" aria-hidden="true"></div>
     </div>
     <span class="scroll-cue" aria-hidden="true"></span>
   </header>
 
-  <!-- principal + platinum, like the UCM home page -->
-  <section class="partners-strip" aria-labelledby="home-partners-title">
+  <!-- principal + platinum, like the UCM home page.
+       Hidden until SPONSORS in js/sponsors.js has at least one sponsor. -->
+  <section class="partners-strip" aria-labelledby="home-partners-title" hidden data-sponsors-only>
     <div class="inner">
       <h2 class="strip-title display" id="home-partners-title">Thanks to our principal partner</h2>
       <div class="tiles tiles--principal" data-tier-tiles="principal"></div>
@@ -174,14 +186,14 @@
     <div class="inner reveal">
       <span class="eyebrow">2027 season</span>
       <h2 class="display">Taking to the water</h2>
-      <p>Our 2027 final-year project team is designing a human-powered boat to chase the water speed record under IHPVA rules. The design is wide open, and we're exploring every option, foils included.</p>
+      <p>Our 2027 final-year project team is designing a human-powered boat to chase the water speed record under IHPVA rules. The design is wide open, and we're exploring every option.</p>
       <a href="sponsors.html#become" class="pill pill--red pill--lg">Back the 2027 build</a>
     </div>
   </section>
 
   <section class="section section--alt">
     <div class="inner split">
-      <div class="split-media reveal"><img src="assets/images/wind-tunnel.jpg" alt="The club's small-scale wind tunnel set up on a workbench" loading="lazy" width="1600" height="1200"></div>
+      <div class="split-media reveal"><img src="assets/images/outreach-engineering-murihiku.jpg" alt="Club members presenting to school students at the 2026 Engineering Murihiku event" loading="lazy" width="1600" height="1200"></div>
       <div class="reveal">
         <span class="eyebrow">Outreach</span>
         <h2>Sparking the next generation of engineers</h2>
