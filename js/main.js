@@ -10,7 +10,7 @@ const DRAFT_NOTES = false;
 /* Contact form. Get a free access key at https://web3forms.com using the club's
    email address and paste it here. Messages then arrive in that inbox.
    While it's empty, the form opens the visitor's email app instead. */
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "e94235d6-86ec-45a8-bdc7-f3edbc14b648";
 
 (function () {
   /* ---------- draft notes ---------- */
