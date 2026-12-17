@@ -58,17 +58,27 @@
           <li><span class="k">Follow</span><span class="v"><a href="https://www.instagram.com/uchumanpower/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/company/uc-human-power/" target="_blank" rel="noopener">LinkedIn</a><span data-placeholder> · <a class="tbc" href="#">Facebook</a></span></span></li>
         </ul>
       </div>
-      <form class="form reveal" id="contact-form">
-        <label>Name<input name="name" required autocomplete="name"></label>
-        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <form class="form reveal" id="contact-form" novalidate>
+        <label>Name<input name="name" required autocomplete="name" placeholder="Your name" aria-describedby="cf-name-err"></label>
+        <p class="field-err" id="cf-name-err" hidden></p>
+        <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="cf-email-err"></label>
+        <p class="field-err" id="cf-email-err" hidden></p>
         <label>Topic
           <select name="topic">
             <option>Sponsorship</option><option>Joining the team</option><option>Outreach visit</option><option>Media</option><option>Something else</option>
           </select>
         </label>
-        <label>Message<textarea name="message" required></textarea></label>
+        <label>Message<textarea name="message" required placeholder="How can we help?" aria-describedby="cf-message-err"></textarea></label>
+        <p class="field-err" id="cf-message-err" hidden></p>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="pill pill--red pill--lg" type="submit">Send message</button>
+        <button class="pill pill--red pill--lg send-btn" type="submit" data-state="idle">
+          <span class="send-label">Send message</span>
+          <span class="send-ico" aria-hidden="true">
+            <svg class="ico-plane" viewBox="0 0 24 24"><path d="M21 3 3 10l7.5 3.5L14 21Z"/><path d="M21 3 10.5 13.5"/></svg>
+            <svg class="ico-spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" pathLength="1" stroke-dasharray="0.7 0.3"/></svg>
+            <svg class="ico-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" pathLength="1"/></svg>
+          </span>
+        </button>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
