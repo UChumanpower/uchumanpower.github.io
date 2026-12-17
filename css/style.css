@@ -282,6 +282,8 @@ a.tile:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(237,0,0
 }
 .band--right .inner { text-align: right; }
 .band--right h2, .band--right p { margin-left: auto; }
+.band-actions { justify-content: flex-start; margin-top: 1.8rem; }
+.band--right .band-actions { justify-content: flex-end; }
 .band--plain { background: radial-gradient(70% 90% at 80% 20%, rgba(237,0,0,0.28), transparent 60%), #0b0b0d; }
 .band--plain::before { display: none; }
 
@@ -295,16 +297,28 @@ a.tile:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(237,0,0
 }
 @media (min-width: 1100px) { .rail { grid-auto-flow: initial; grid-template-columns: repeat(4, 1fr); overflow: visible; margin: 0; padding: 0.4rem 0; } }
 .vcard {
-  scroll-snap-align: start; background: var(--bg-card); border: 1px solid var(--divider-soft);
-  border-radius: 22px; overflow: hidden; display: flex; flex-direction: column;
-  transition: transform .25s ease, border-color .25s ease;
+  scroll-snap-align: start; display: flex; flex-direction: column;
+  transition: transform .25s ease;
 }
-.vcard:hover { transform: translateY(-6px); border-color: var(--divider); }
-.vcard-photo { aspect-ratio: 4 / 3; background: #0f0f11; overflow: hidden; position: relative; }
+.vcard:hover { transform: translateY(-6px); }
+.vcard-photo { aspect-ratio: 4 / 3; overflow: hidden; position: relative; border-radius: 16px; }
 .vcard-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
 .vcard:hover .vcard-photo img { transform: scale(1.04); }
-.vcard-photo--render img { object-fit: contain; padding: 1.2rem; }
-.vcard-body { padding: 1.3rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.vcard-photo--render img { object-fit: contain; }  /* front-view renders, already cropped to the same scale */
+/* Vehicle 04: still a mystery, a big question mark where the render will go */
+.vcard-mystery { display: grid; place-items: end center; padding-bottom: calc(6.75% + 20px); }  /* % of width = 9% of the 4:3 height, so the dot sits on the glow */
+.vcard-mystery span {
+  font-family: var(--display); font-stretch: 125%; font-weight: 800; line-height: 1;
+  font-size: clamp(3rem, 7vw, 4.75rem); color: var(--text);
+  text-shadow: 0 0 24px rgba(237,0,0,0.35);
+  margin-bottom: -0.2em;  /* drop the space under the baseline */
+  position: relative; z-index: 1;
+}
+.vcard-mystery::after {
+  content: ""; position: absolute; left: 38%; right: 38%; bottom: 9%; height: 10px;
+  background: radial-gradient(closest-side, rgba(237,0,0,0.45), transparent);
+}
+.vcard-body { padding: 1.1rem 0 0.4rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
 .vcard-num { font-size: 0.72rem; letter-spacing: 0.12em; color: var(--red-text); font-weight: 600; text-transform: uppercase; }
 .vcard h3 { font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 1.35rem; letter-spacing: 0; }
 .vcard p { color: var(--text-2); font-size: 0.95rem; }
@@ -314,14 +328,14 @@ a.tile:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(237,0,0
 .tags li { font-size: 0.74rem; color: var(--text-2); border: 1px solid var(--divider); border-radius: 999px; padding: 0.3rem 0.8rem; }
 
 /* placeholder art for vehicles without a photo yet */
-.art { width: 100%; height: 100%; display: grid; place-items: center; background: radial-gradient(70% 70% at 50% 60%, #1f1f23, #0d0d0f); }
+.art { width: 100%; height: 100%; display: grid; place-items: center; }
 .art svg { width: 78%; height: auto; }
 
 /* ==========================================================================
    SPLIT FEATURE (outreach etc.)
    ========================================================================== */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.split-media { border-radius: 24px; overflow: hidden; background: var(--bg-card); border: 1px solid var(--divider-soft); aspect-ratio: 4 / 3; }
+.split-media { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; }
 .split-media img { width: 100%; height: 100%; object-fit: cover; }
 .split h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); }
 .split p { color: var(--text-2); margin-top: 1rem; }
@@ -343,7 +357,7 @@ a.tile:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(237,0,0
 .riders .checks { margin-top: 1.6rem; }
 .riders .hero-actions { justify-content: flex-start; margin-top: 2rem; }
 .riders-side { display: grid; gap: 1rem; }
-.riders-photo { border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; background: #0f0f11; }
+.riders-photo { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; }
 .riders-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .qr-card { display: flex; align-items: center; gap: 1.1rem; background: #fff; color: #111; border-radius: 20px; padding: 1rem 1.2rem; }
 .qr-card svg { width: 168px; height: 168px; flex: none; }
@@ -376,12 +390,12 @@ a.tile:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(237,0,0
 .vblock-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 3.5rem); align-items: start; }
 .vblock-grid p { color: var(--text-2); margin-bottom: 1rem; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-.gallery figure { margin: 0; border-radius: 16px; overflow: hidden; background: #0f0f11; border: 1px solid var(--divider-soft); }
+.gallery figure { margin: 0; }
 .gallery figure.wide { grid-column: 1 / -1; }
-.gallery img { width: 100%; height: auto; object-fit: cover; aspect-ratio: 4 / 3; }  /* auto height keeps the caption visible */
+.gallery img { width: 100%; height: auto; object-fit: cover; aspect-ratio: 4 / 3; border-radius: 14px; }  /* auto height keeps the caption visible */
 .gallery figure.wide img { aspect-ratio: 16 / 9; }
 .gallery figure.render img { object-fit: contain; background: #fff; }
-.gallery figcaption { font-size: 0.78rem; color: var(--text-3); padding: 0.55rem 0.8rem; }
+.gallery figcaption { font-size: 0.78rem; color: var(--text-3); padding: 0.5rem 0.1rem 0; }
 .specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin-top: 1.6rem; }
 .spec { background: var(--bg-card); border: 1px solid var(--divider-soft); border-radius: 16px; padding: 0.9rem 1.1rem; }
 .spec-label { display: block; font-size: 0.7rem; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.25rem; }
@@ -544,6 +558,7 @@ body:not(.draft) .draft-toggle { color: var(--text-2); border-color: var(--divid
   .qr-card { display: none; }
   .band--right .inner { text-align: left; }
   .band--right h2, .band--right p { margin-left: 0; }
+  .band--right .band-actions { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -556,7 +571,7 @@ body:not(.draft) .draft-toggle { color: var(--text-2); border-color: var(--divid
    ========================================================================== */
 .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--red); color: #fff; padding: 0.6rem 1rem; border-radius: 999px; font-size: 0.85rem; }
 .skip-link:focus { top: 0.6rem; }
-.gallery figure.cutaway img { aspect-ratio: auto; object-fit: contain; background: #fff; }
+.gallery figure.cutaway img { aspect-ratio: auto; object-fit: contain; background: #000; }
 .form-status { font-size: 0.9rem; margin: 0; min-height: 1.4em; color: var(--text-2); }
 .form-status.ok { color: #4cd964; }
 .form-status.err { color: var(--red-text); }
@@ -570,3 +585,12 @@ body:not(.draft) .draft-toggle { color: var(--text-2); border-color: var(--divid
    that vehicle's name flashes red so you can see where you've landed. */
 .vblock:target .vblock-head h2 { animation: target-flash 1.6s ease-out; }
 @keyframes target-flash { 0%, 35% { color: var(--red-text); } 100% { color: var(--text); } }
+
+/* Drag-to-rotate render (vehicles page, js/spin.js): sits straight on the black page, no box or label */
+.spin { margin: 0 0 clamp(2rem, 5vw, 3rem); }
+.spin-stage { position: relative; aspect-ratio: 1080 / 480; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.spin-stage.is-dragging { cursor: grabbing; }
+.spin-stage:focus-visible { outline: 2px solid var(--red-text); outline-offset: 4px; border-radius: 12px; }
+.spin img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+/* Kākahi: the rotating render sits above, so the specs move to the right of the text on wide screens */
+@media (min-width: 901px) { .specs--side { margin-top: 0.3rem; } }

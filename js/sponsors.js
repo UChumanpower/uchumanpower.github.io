@@ -29,8 +29,9 @@ const TIERS = [
     blurb: "Friends of the club who've helped along the way." },
 ];
 
-/* Photo behind the Principal Partner section on the Sponsors page. */
-const PRINCIPAL_BG = "assets/images/maroro-launch.jpg";
+/* Photo behind the Principal Partner section on the Sponsors page. Leave it empty for
+   no photo, or pick one that isn't already used elsewhere on the site. */
+const PRINCIPAL_BG = "";
 
 /* ---------- rendering (no need to edit below) ---------- */
 (function () {
@@ -69,7 +70,7 @@ const PRINCIPAL_BG = "assets/images/maroro-launch.jpg";
         return `<section class="tier" id="tier-${tier.id}"><div class="inner reveal">${bar}<h2 class="display">${tier.name}</h2><p class="tier-note">${tier.blurb}</p><ul class="supporters">${items}</ul></div></section>`;
       }
       const room = tier.id === "principal" ? Math.max(0, 1 - list.length) : (list.length ? 1 : tier.open);
-      const bg = tier.id === "principal" ? `<img class="bg" src="${PRINCIPAL_BG}" alt="">` : "";
+      const bg = tier.id === "principal" && PRINCIPAL_BG ? `<img class="bg" src="${PRINCIPAL_BG}" alt="">` : "";
       return `<section class="tier tier--${tier.id}" id="tier-${tier.id}">${bg}<div class="inner reveal">${bar}<h2 class="display">${tier.name}</h2><p class="tier-note">${tier.blurb}</p><div class="tiles tiles--${tier.id}">${list.map(tileHTML).join("")}${empties(room, tier)}</div></div></section>`;
     }).join("");
   }

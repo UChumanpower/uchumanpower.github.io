@@ -16,6 +16,7 @@ A static website for the University of Canterbury Human Power Club. It's plain H
 | `js/main.js` | Menu, fade-ins, contact form and draft notes (every page) |
 | `js/sponsors.js` | **Sponsor list** and tiers (home and sponsors pages) |
 | `js/team.js` | **Team list** (not shown on the site for now) |
+| `js/spin.js` | Drag-to-rotate Kākahi render (vehicles page) |
 | `assets/logo.svg` | Logo for dark backgrounds (`logo-light.svg` is for light ones) |
 | `assets/images/` | Photos and renders |
 | `assets/icons/` | Favicons |
@@ -58,6 +59,8 @@ While `SPONSORS` is empty, the sponsor logo sections stay hidden: the partner st
 
 **Home page vehicle links.** Each vehicle in the home page render links to its section on `vehicles.html`. If you swap in a new render, update each link's `--x`, `--y` and `--w` in `index.html`: the vehicle's left edge, top edge and width, as a percentage of the image.
 
+**Kākahi drag-to-rotate render.** It's at the top of the Kākahi section on `vehicles.html`. The frames are in `assets/images/kakahi-spin/` (`kakahi-000.webp` to `kakahi-099.webp`), taken from a 360° turntable render (SolidWorks, 100 frames, black background). To use a new render, replace the frames with the same names. If the frame count changes, update `data-frames` on the `<figure data-spin>` in `vehicles.html`.
+
 **Draft notes.** They're off on the live site. To review the site with the yellow highlights and placeholders showing, set `DRAFT_NOTES = true` in `js/main.js` (do this locally, without pushing). Placeholders are marked with `data-placeholder` and stay hidden while draft notes are off.
 
 **Make the contact form send email.** Get a free access key from web3forms.com using the club's email address. Paste it into `WEB3FORMS_KEY` in `js/main.js`. Until there's a key, the form opens the visitor's own email app instead.
@@ -69,7 +72,8 @@ While `SPONSORS` is empty, the sponsor logo sections stay hidden: the partner st
 - [ ] Facebook link, or remove that button
 - [ ] Web3Forms key
 - [ ] Sponsorship prospectus PDF for the "Download prospectus" button on `sponsors.html`
-- [ ] Kākahi photos, and team leads once they're chosen
+- [x] Kākahi photos
+- [ ] Team leads once they're chosen
 - [x] `DRAFT_NOTES = false`
 - [x] Web address: uchumanpower.com (canonical links, link previews, `sitemap.xml` and `CNAME` are set up)
 
