@@ -16,7 +16,7 @@ A static website for the University of Canterbury Human Power Club. It's plain H
 | `js/main.js` | Menu, fade-ins, contact form and draft notes (every page) |
 | `js/sponsors.js` | **Sponsor list** and tiers (home and sponsors pages) |
 | `js/team.js` | **Team list** (not shown on the site for now) |
-| `js/spin.js` | Drag-to-rotate Mako and Kākahi renders (vehicles page) |
+| `js/spin.js` | Drag-to-rotate Maroro, Mako and Kākahi renders (vehicles page) |
 | `assets/logo.svg` | Logo for dark backgrounds (`logo-light.svg` is for light ones) |
 | `assets/images/` | Photos and renders |
 | `assets/icons/` | Favicons |
@@ -59,8 +59,9 @@ While `SPONSORS` is empty, the sponsor logo sections stay hidden: the partner st
 
 **Home page vehicle links.** Each vehicle in the home page render links to its section on `vehicles.html`. If you swap in a new render, update each link's `--x`, `--y` and `--w` in `index.html`: the vehicle's left edge, top edge and width, as a percentage of the image.
 
-**Drag-to-rotate renders (Mako and Kākahi).** Each sits at the top of its vehicle's section on `vehicles.html`. The frames come from 360° turntable renders (SolidWorks, 100 frames, black background):
+**Drag-to-rotate renders (Maroro, Mako and Kākahi).** Each sits at the top of its vehicle's section on `vehicles.html`. The frames come from 360° turntable renders (SolidWorks, 100 frames, black background):
 
+- Maroro: `assets/images/maroro-spin/` (`maroro-000.webp` to `maroro-099.webp`, 2160×960), from `CAD/Maroro.mp4`
 - Mako: `assets/images/mako-spin/` (`mako-000.webp` to `mako-099.webp`, 2160×960), from `CAD/Mako.mp4`
 - Kākahi: `assets/images/kakahi-spin/` (`kakahi-000.webp` to `kakahi-099.webp`, 1080×480), from `CAD/Kakahi STL good.mp4`
 
