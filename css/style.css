@@ -592,7 +592,9 @@ body:not(.draft) .draft-toggle { color: var(--text-2); border-color: var(--divid
 .spin-stage.is-dragging { cursor: grabbing; }
 .spin-stage:focus-visible { outline: 2px solid var(--red-text); outline-offset: 4px; border-radius: 12px; }
 .spin img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
-/* Kākahi: the rotating render sits above, so the specs move to the right of the text on wide screens */
+/* The renders have a pure black background; lighten lets it take on the section colour (Mako sits on the slightly lighter --bg-alt) */
+.spin img { mix-blend-mode: lighten; }
+/* Mako and Kākahi: the rotating render sits above, so the specs move to the right of the text on wide screens */
 @media (min-width: 901px) { .specs--side { margin-top: 0.3rem; } }
 
 /* ==========================================================================
