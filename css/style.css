@@ -208,12 +208,18 @@ button, input, textarea, select { font: inherit; }
 .strip-title + .tiles { margin-bottom: 3.5rem; }
 .tiles { display: grid; gap: 1.1rem; justify-content: center; }
 .tile {
-  background: #fff; border-radius: 18px; display: grid; place-items: center;
-  padding: 1rem 1.4rem; overflow: hidden; position: relative;
-  transition: transform .25s ease, box-shadow .25s ease;
+  background: rgba(255,255,255,0.04); border: 0; border-radius: 18px; display: grid; place-items: center;
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+  padding: 1.1rem 1.5rem; overflow: hidden; position: relative;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
 }
-a.tile:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(237,0,0,0.25); }
-.tile img { max-height: 100%; max-width: 100%; object-fit: contain; }
+/* logos go white to match the black site; on hover the tile turns white and the logo shows its real colours */
+.tile img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1); opacity: .88; transition: filter .25s ease, opacity .25s ease; }
+a.tile:hover { transform: translateY(-4px); background: #fff; box-shadow: 0 10px 30px rgba(237,0,0,0.25); }
+a.tile:hover img { filter: none; opacity: 1; }
+/* logos that are light-coloured (e.g. yellow + white) keep a dark tile on hover so they stay readable */
+a.tile--dark:hover { background: #0b0b0d; }
+a.tile:hover .tile-name { color: #111; }
 .tile--empty {
   background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.22);
   color: var(--text-3); font-size: 0.8rem; text-align: center; line-height: 1.3;
@@ -221,10 +227,10 @@ a.tile:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(237,0,0
 .tile--empty:hover { border-color: var(--red-text); color: var(--text); }
 .tier--principal .tile--empty { background: rgba(0,0,0,0.6); border-color: rgba(255,255,255,0.35); color: var(--text-2); }
 .tile--empty .plus { display: block; font-size: 1.4rem; color: var(--red-text); margin-bottom: 0.2rem; }
-.tile-name { color: #111; font-weight: 700; font-size: 1rem; text-align: center; }
+.tile-name { color: #fff; transition: color .25s ease; font-weight: 700; font-size: 1rem; text-align: center; }
 
 /* tile sizes per tier: bigger tier, bigger logo */
-.tiles--principal { grid-template-columns: minmax(0, 420px); }
+.tiles--principal { grid-template-columns: repeat(auto-fit, minmax(260px, 420px)); }
 .tiles--principal .tile { height: 190px; }
 .tiles--platinum  { grid-template-columns: repeat(auto-fit, minmax(220px, 260px)); }
 .tiles--platinum .tile { height: 150px; }
@@ -405,7 +411,7 @@ a.tile:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(237,0,0
    SPONSORS PAGE
    ========================================================================== */
 .tier { padding: clamp(3rem, 7vw, 5rem) 1.5rem; text-align: center; border-bottom: 1px solid var(--divider-soft); }
-.tier h2 { font-size: clamp(1.4rem, 4vw, 2.3rem); margin-bottom: 0.6rem; }
+.tier h2 { font-size: clamp(1.4rem, 4vw, 2.3rem); margin-bottom: 2rem; }
 .tier .tier-note { color: var(--text-3); font-size: 0.9rem; margin-bottom: 2.2rem; }
 .tier-bar { display: block; width: 54px; height: 3px; border-radius: 3px; margin: 0 auto 1.2rem; }
 .tier--principal {
@@ -698,3 +704,28 @@ body:not(.draft) .draft-toggle { color: var(--text-2); border-color: var(--divid
     mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 78%, transparent 100%);
   }
 }
+
+/* Sponsorship hero: text on the right so the sponsor logos on the vehicle stay clear. */
+.page-hero--right .inner { text-align: right; }
+.page-hero--right p { margin-left: auto; max-width: 35rem; text-wrap: balance; }
+@media (max-width: 767px) {
+  .page-hero--right .inner { text-align: left; }
+  .page-hero--right p { margin-left: 0; }
+}
+
+/* Lighter shading over the Team and Sponsorship hero photos. */
+.page-hero--bright .bg { opacity: 0.9; }
+.page-hero--bright::before { background: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.6) 85%, #000 100%); }
+.page-hero--bright :is(.eyebrow, h1, p) { text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 18px rgba(0,0,0,.5); }
+.page-hero--right.page-hero--bright::before {
+  background:
+    linear-gradient(270deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.5) 35%, rgba(0,0,0,0) 62%),
+    linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.6) 85%, #000 100%);
+}
+/* Sponsorship: text higher, photo lower, so the title clears the vehicle. */
+@media (min-width: 768px) {
+  .page-hero--right { padding-top: calc(var(--nav-h) + 2.5rem + 100px); padding-bottom: 5.5rem; min-height: 660px; }
+  .page-hero--right .bg { top: 90px; height: calc(100% - 90px); }
+}
+/* Team: text 50px higher; hero height unchanged. */
+.page-hero--team { padding-top: calc(var(--nav-h) + clamp(4rem, 10vw, 7rem) - 50px); padding-bottom: calc(clamp(3rem, 7vw, 5rem) + 50px); }
