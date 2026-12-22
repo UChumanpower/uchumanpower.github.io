@@ -15,7 +15,7 @@ const SPONSORS = [
   { name: "New Zealand Composites",  tier: "platinum",  logo: "assets/sponsors/nz-composites.png",            url: "https://www.nzcomposites.com" },
   { name: "Onshape",                 tier: "platinum",      logo: "assets/sponsors/onshape.svg",                  url: "https://www.onshape.com/en/" },
   { name: "Shamrock Industries",     tier: "platinum",      logo: "assets/sponsors/shamrock-industries.webp",     url: "https://www.shamrock.co.nz" },
-  { name: "Smith CNC Patterns",      tier: "platinum",                                                            url: "https://www.facebook.com/profile.php?id=100054541205702&sk=about" },
+  { name: "Smith CNC Patterns",      tier: "platinum",  logo: "assets/sponsors/smith-cnc-patterns.svg", url: "https://www.facebook.com/profile.php?id=100054541205702&sk=about" },
   { name: "Wheelworks",              tier: "gold",    logo: "assets/sponsors/wheelworks.png",              url: "https://www.wheelworks.co.nz/" },
   { name: "The Temp Company",        tier: "gold",    dark: true, logo: "assets/sponsors/the-temp-company.svg",         url: "https://thetempcompany.co.nz" },
 ];
