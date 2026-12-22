@@ -737,8 +737,21 @@ body:not(.draft) .draft-toggle { color: var(--text-2); border-color: var(--divid
 }
 /* Sponsorship: text higher, photo lower, so the title clears the vehicle. */
 @media (min-width: 768px) {
-  .page-hero--right { padding-top: calc(var(--nav-h) + 2.5rem + 100px); padding-bottom: 5.5rem; min-height: 660px; }
+  .page-hero--right { padding-top: calc(var(--nav-h) + 2.5rem); padding-bottom: 5.5rem; min-height: 660px; }
   .page-hero--right .bg { top: 90px; height: calc(100% - 90px); }
 }
 /* Team: text 50px higher; hero height unchanged. */
 .page-hero--team { padding-top: calc(var(--nav-h) + clamp(4rem, 10vw, 7rem) - 50px); padding-bottom: calc(clamp(3rem, 7vw, 5rem) + 50px); }
+/* Sponsorship: vehicle 50px higher, and the bottom fade starts below it. */
+@media (min-width: 1200px) {
+  .page-hero--right { padding-bottom: 3.5rem; min-height: 610px; }
+  .page-hero--right .bg { top: 40px; height: calc(100% - 40px); object-position: 50% min(0px, calc(520px - 40.6vw)) !important; }
+  .page-hero--right.page-hero--bright::before {
+    background:
+      linear-gradient(270deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.5) 35%, rgba(0,0,0,0) 62%),
+      linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.2) calc(100% - 40px), #000 100%);
+  }
+}
+@media (min-width: 1700px) {
+  .page-hero--right .bg { object-position: 50% min(0px, calc(460px - 40.6vw)) !important; }
+}
